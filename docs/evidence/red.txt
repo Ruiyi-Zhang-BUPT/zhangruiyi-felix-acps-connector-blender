@@ -1,0 +1,15 @@
+# TDD red run (tests + manifest present, module not yet implemented)
+# date(UTC): 2026-12-26T07:47:47Z
+# command: PYTHONPATH=src:<acps-refactored>/src python -m pytest -o addopts= -q
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../../.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_blender_connector.py:17: in <module>
+    import acps_connector_blender as connector_module
+E   ModuleNotFoundError: No module named 'acps_connector_blender'
+=========================== short test summary info ============================
+ERROR tests/test_blender_connector.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.04s

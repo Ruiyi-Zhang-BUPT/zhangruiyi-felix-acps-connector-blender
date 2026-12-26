@@ -1,0 +1,103 @@
+{
+  "schema": "acps-r-connector/v0.2",
+  "api_version": "acps-r-connector-api/v0.2",
+  "connector_id": "chatdev.blender",
+  "version": "0.1.0",
+  "entrypoint": "acps_connector_blender:CONNECTOR",
+  "provider_aic": "1.2.156.3088.1.1.34C2.478BDF.3GF546.0JU4",
+  "capabilities": [
+    {
+      "id": "chatdev.blender.execute_blender_code",
+      "title": "执行 Blender Python 代码",
+      "description": "在本地受控 Blender（background 模式）会话中执行 bpy Python 代码，返回 stdout 与执行错误；场景保存到会话文件供后续调用沿用。代码拥有本机权限，仅限本地受控环境。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "description": "要执行的 bpy Python 代码；最多 200000 字符，拥有 Blender 进程的本机权限"
+          }
+        },
+        "required": ["code"],
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "scene-authoring"],
+      "max_data_class": "sensitive_personal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    },
+    {
+      "id": "chatdev.blender.get_scene_info",
+      "title": "读取 Blender 场景摘要",
+      "description": "读取当前受控 Blender 会话的场景摘要：场景名、对象列表（名称/类型/位置/尺寸/材质）、材质与集合名称、帧范围和渲染引擎。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "scene-authoring"],
+      "max_data_class": "internal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    },
+    {
+      "id": "chatdev.blender.get_object_info",
+      "title": "读取 Blender 对象详情",
+      "description": "按对象名读取当前受控 Blender 会话中单个对象的位置、旋转、缩放、尺寸、父对象、子对象、材质、修改器与网格统计。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "object_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "bpy.data.objects 中的对象名"
+          }
+        },
+        "required": ["object_name"],
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "scene-authoring"],
+      "max_data_class": "internal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    },
+    {
+      "id": "chatdev.blender.get_viewport_screenshot",
+      "title": "Blender 预览截图",
+      "description": "无界面环境下以当前活动相机对场景做一次 Cycles CPU 预览渲染，返回 PNG 的 base64、宽高与字节数；没有活动相机时返回 ok=false。它不是 GUI 视口抓屏。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "integer",
+            "minimum": 160,
+            "maximum": 1920,
+            "default": 640,
+            "description": "输出宽度（像素）"
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 120,
+            "maximum": 1080,
+            "default": 480,
+            "description": "输出高度（像素）"
+          },
+          "samples": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64,
+            "default": 8,
+            "description": "Cycles 采样数"
+          }
+        },
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "scene-authoring"],
+      "max_data_class": "internal",
+      "allow_raw_sensitive": false,
+      "retention_days": 7
+    }
+  ]
+}
